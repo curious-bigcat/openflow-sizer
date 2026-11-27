@@ -1,0 +1,184 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* dark: utilities follow the .dark class set by components/theme-provider.tsx */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * THEMING — Snowflake Inc. brand palette
+ * --------------------------------------
+ * Snowflake Blue #29B5E8 · Mid-Blue #11567F · Midnight #000000 · Star Blue #75CDD7
+ * Valencia Orange #FF9F36 · First Light #D45B90 · Purple Moon #7254A3
+ * SPCS uses Snowflake Blue, BYOC uses Valencia Orange.
+ */
+
+@layer base {
+  :root {
+    /* Snowflake brand tokens */
+    --sf-blue: #29b5e8;
+    --sf-mid-blue: #11567f;
+    --sf-midnight: #000000;
+    --sf-star-blue: #75cdd7;
+    --sf-orange: #ff9f36;
+    --sf-orange-ink: #a3570a;     /* orange text on light surfaces (AA contrast) */
+    --sf-first-light: #d45b90;
+    --sf-purple: #7254a3;
+    --sf-heading: #11567f;
+
+    --brand-primary: #11567f;
+    --brand-primary-foreground: #ffffff;
+    --brand-nav-bg: #ffffff;
+    --brand-nav-fg: #11567f;
+
+    /* Verdict panel and deployment-model accents */
+    --ink: #0b3954;
+    --ink-2: #050f17;
+    --spcs: #29b5e8;
+    --byoc: #ff9f36;
+
+    --background: #f4f8fb;
+    --foreground: #0b1f2e;
+    --card: #ffffff;
+    --card-foreground: #0b1f2e;
+    --popover: #ffffff;
+    --popover-foreground: #0b1f2e;
+
+    --primary: var(--brand-primary);
+    --primary-foreground: var(--brand-primary-foreground);
+
+    --secondary: #e8f4fb;
+    --secondary-foreground: #11567f;
+    --muted: #eef4f8;
+    --muted-foreground: #53687a;
+    --accent: #e3f4fc;
+    --accent-foreground: #0b1f2e;
+    --destructive: oklch(0.577 0.245 27.325);
+    --destructive-foreground: #ffffff;
+    --border: #dbe6ee;
+    --input: #cbdbe6;
+    --ring: var(--sf-blue);
+    --radius: 0.625rem;
+
+    --success: #138a5e;
+    --warning: #a3570a;
+
+    --chart-1: var(--sf-blue);
+    --chart-2: var(--sf-mid-blue);
+    --chart-3: var(--sf-orange);
+    --chart-4: var(--sf-purple);
+    --chart-5: var(--sf-first-light);
+    --chart-grid: #dbe6ee;
+    --chart-axis: #53687a;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --font-sans: "Lato", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Lato", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  .dark {
+    --sf-heading: #ffffff;
+    --sf-orange-ink: #ffb566;
+    --brand-primary: #29b5e8;
+    --brand-primary-foreground: #00131f;
+    --brand-nav-bg: #050f17;
+    --brand-nav-fg: #ffffff;
+    --ink: #0b3954;
+    --ink-2: #000000;
+    --background: #050f17;
+    --foreground: #eef6fb;
+    --card: #0b1c29;
+    --card-foreground: #eef6fb;
+    --popover: #102636;
+    --popover-foreground: #eef6fb;
+    --secondary: #12324a;
+    --secondary-foreground: #eef6fb;
+    --muted: #102636;
+    --muted-foreground: #9db4c4;
+    --accent: #12324a;
+    --accent-foreground: #eef6fb;
+    --border: #1d3a4f;
+    --input: #26485f;
+    --success: #4ade9b;
+    --warning: #ffb566;
+    --chart-grid: #1d3a4f;
+    --chart-axis: #9db4c4;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    -webkit-font-smoothing: antialiased;
+  }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* Verdict panel: Mid-Blue to Midnight with a faint snowflake-blue grid. */
+.verdict {
+  background: linear-gradient(135deg, var(--ink) 0%, var(--ink-2) 100%);
+}
+.verdict::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgb(41 181 232 / 0.16) 1px, transparent 0),
+    radial-gradient(60% 80% at 100% 0%, rgb(41 181 232 / 0.22), transparent 70%);
+  background-size: 18px 18px, 100% 100%;
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------------- print report */
+
+@page {
+  size: A4;
+  margin: 14mm 12mm 16mm;
+}
+
+@media print {
+  html, body { background: #fff !important; color: #0b1f2e !important; }
+  header.app-header { display: none !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .report-section { break-inside: avoid; page-break-inside: avoid; }
+  .report-table thead { display: table-header-group; }
+  .report-table tr { break-inside: avoid; }
+}
